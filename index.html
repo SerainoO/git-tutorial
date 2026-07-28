@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日常 · 待辦清單</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="hero">
+      <p class="brand">日常</p>
+      <h1 class="headline">今天要完成什麼？</h1>
+      <p class="subhead">把想法寫下來，一件一件完成。</p>
+    </header>
+
+    <section class="composer" aria-label="新增待辦">
+      <form id="todo-form" class="todo-form">
+        <label class="sr-only" for="todo-input">新增待辦事項</label>
+        <input
+          id="todo-input"
+          class="todo-input"
+          type="text"
+          placeholder="寫下一件待辦…"
+          maxlength="120"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn-add">加入</button>
+      </form>
+    </section>
+
+    <section class="board" aria-label="待辦列表">
+      <div class="toolbar">
+        <p class="count" id="todo-count">0 項待辦</p>
+        <div class="filters" role="tablist" aria-label="篩選">
+          <button type="button" class="filter is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+          <button type="button" class="filter" data-filter="active" role="tab" aria-selected="false">未完成</button>
+          <button type="button" class="filter" data-filter="completed" role="tab" aria-selected="false">已完成</button>
+        </div>
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <p id="empty-state" class="empty-state" hidden>還沒有待辦，從上方開始寫吧。</p>
+
+      <div class="footer-actions">
+        <button type="button" id="clear-completed" class="btn-text" hidden>清除已完成</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
